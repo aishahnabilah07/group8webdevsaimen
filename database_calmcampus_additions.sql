@@ -1,6 +1,6 @@
 //Adriana
-CREATE DATABASE IF NOT EXISTS calmcampus_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE calmcampus_db;
+CREATE DATABASE IF NOT EXISTS calmcampus CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE calmcampus;
 
 -- Keep the existing users table created by the team's registration module.
 -- The booking table references the same user_id used by login.php and journal_api.php.
