@@ -1,3 +1,4 @@
+
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -200,4 +201,5 @@ if ($action === 'delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
 http_response_code(400);
 echo json_encode(["ok" => false, "error" => "Unknown action"]);
+
 

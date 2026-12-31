@@ -1,3 +1,4 @@
+
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -24,3 +25,6 @@ if (!isset($_SESSION['user_id'])) {$_SESSION['user_id'] = 1;
     $_SESSION['matric_no'] = "CA24039";
     $_SESSION['role'] = "student";
 }
+
+
+
