@@ -1,21 +1,21 @@
 <?php
 
-	$db_server= "localhost";
-	$db_user= "root";
-	$db_pass= "";
-	$db_name= "calmcampus";
-	$conn= "";
+$db_server = "localhost";
+$db_user = "root";
+$db_pass = "";
+$db_name = "calmcampus";
 
-	
-	$conn= mysqli_connect($db_server,
-			$db_user,
-			$db_pass,
-			$db_name);
+$conn = mysqli_connect(
+    $db_server,
+    $db_user,
+    $db_pass,
+    $db_name
+);
 
-	if($conn){
-		echo"connect yay";
-	}
-	else {
-		echo"tak connect :(";
-	}
-?> 
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
+
+mysqli_set_charset($conn, "utf8mb4");
+
+?>

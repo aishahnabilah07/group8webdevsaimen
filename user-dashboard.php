@@ -1,4 +1,3 @@
-//Adriana
 <?php
 
 require_once __DIR__ . '/database.php';
@@ -73,7 +72,7 @@ if ($stmt = $conn->prepare(
 
     <title>Student Dashboard | Calm Campus</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calm-campus-extra.css">
 </head>
 
 <body>
