@@ -17,19 +17,6 @@ CREATE TABLE IF NOT EXISTS counselling_bookings (
   INDEX idx_booking_user_date (user_id, session_date)
 ) ENGINE=InnoDB;
 
--- Optional: create the daily journal table if the group has not created it yet.
-CREATE TABLE IF NOT EXISTS daily_journals (
-  journal_id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  title VARCHAR(150) NOT NULL,
-  entry_date DATE NOT NULL,
-  mood ENUM('Calm','Happy','Stressed','Anxious','Tired') NOT NULL,
-  energy_level TINYINT NOT NULL,
-  content TEXT NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_journal_user_date (user_id, entry_date)
-) ENGINE=InnoDB;
-
 -- Student accounts used by login.php, register.php and journal_api.php.
 -- If the team already has a users table, keep its existing table and verify
 -- that it contains these compatible columns instead of importing a duplicate.
