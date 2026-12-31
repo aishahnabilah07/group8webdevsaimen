@@ -62,3 +62,4 @@ $insert->close();
 header('Location: register.html?error=failed');
 exit;
 ?>
+
