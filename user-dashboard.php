@@ -129,8 +129,7 @@ if ($stmt = $conn->prepare("SELECT counsellor_name, session_date, session_time, 
         </section>
     </main>
 
-    <footer class="cc-footer">Calm Campus · Your wellbeing matters.</footer>
-
+   
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const currentPage = (window.location.pathname.split("/").pop() || "mainpage.html").toLowerCase();
@@ -143,6 +142,7 @@ if ($stmt = $conn->prepare("SELECT counsellor_name, session_date, session_time, 
             });
         });
     </script>
+    <script src="layout.js"></script>
 </body>
 </html>
 if (empty($_SESSION['user_id'])) { header('Location: login.html'); exit; }
