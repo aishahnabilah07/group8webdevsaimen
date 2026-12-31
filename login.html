@@ -41,12 +41,12 @@
         </section>
     </main>
 
-    <!-- Forgot Password Modal -->
+    <!-- Reset Password Modal -->
     <div class="modal-backdrop" id="forgotModal">
         <div class="modal-box">
             <span class="accent-tag">Account Recovery</span>
-            <h3 class="card-title" style="margin:6px 0 8px;">Forgot Password</h3>
-            <p class="subtext" style="margin-bottom:14px;">Enter your registered email to request a password reset link.</p>
+            <h3 class="card-title" style="margin:6px 0 8px;">Reset Password</h3>
+            <p class="subtext" style="margin-bottom:14px;">Enter your registered email and choose a new password.</p>
 
             <div class="alert alert-error" id="forgotErr"></div>
             <div class="alert alert-success" id="forgotOk"></div>
@@ -56,9 +56,17 @@
                     <label for="resetEmail">Email *</label>
                     <input type="email" id="resetEmail" name="email" placeholder="aishah@student.umpsa.edu.my">
                 </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password *</label>
+                    <input type="password" id="newPassword" name="new_password" placeholder="Minimum 6 characters">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password *</label>
+                    <input type="password" id="confirmPassword" name="confirm_password" placeholder="Re-enter your new password">
+                </div>
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button type="button" class="btn btn-secondary btn-sm" id="closeForgotBtn">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm">Send Reset Link</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="resetSubmitBtn">Reset Password</button>
                 </div>
             </form>
         </div>
@@ -85,12 +93,17 @@
         const forgotErr = document.getElementById("forgotErr");
         const forgotOk = document.getElementById("forgotOk");
         const resetEmailInput = document.getElementById("resetEmail");
+        const newPasswordInput = document.getElementById("newPassword");
+        const confirmPasswordInput = document.getElementById("confirmPassword");
+        const resetSubmitBtn = document.getElementById("resetSubmitBtn");
 
         document.getElementById("forgotPasswordLink").addEventListener("click", (e) => {
             e.preventDefault();
             forgotErr.style.display = "none";
             forgotOk.style.display = "none";
             resetEmailInput.value = document.getElementById("email").value.trim();
+            newPasswordInput.value = "";
+            confirmPasswordInput.value = "";
             forgotModal.style.display = "flex";
         });
 
@@ -108,15 +121,54 @@
             forgotOk.style.display = "none";
 
             const email = resetEmailInput.value.trim();
-            if (!email) {
-                forgotErr.textContent = "Please enter your account email address.";
+            const new_password = newPasswordInput.value;
+            const confirm_password = confirmPasswordInput.value;
+
+            if (!email || !new_password || !confirm_password) {
+                forgotErr.textContent = "Please fill in all fields.";
+                forgotErr.style.display = "block";
+                return;
+            }
+            if (new_password.length < 6) {
+                forgotErr.textContent = "New password must be at least 6 characters.";
+                forgotErr.style.display = "block";
+                return;
+            }
+            if (new_password !== confirm_password) {
+                forgotErr.textContent = "New password and confirmation do not match.";
                 forgotErr.style.display = "block";
                 return;
             }
 
-            // Replace this block with fetch('forgot_password.php', ...) if a backend handler is available.
-            forgotOk.textContent = "If the email is registered, password reset instructions will be sent.";
-            forgotOk.style.display = "block";
+            resetSubmitBtn.disabled = true;
+            try {
+                const res = await fetch("reset_password.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify({ email, new_password })
+                });
+
+                const data = await res.json().catch(() => ({
+                    ok: false,
+                    error: "Invalid response from server."
+                }));
+
+                if (!res.ok || !data.ok) {
+                    forgotErr.textContent = data.error || "Failed to reset password.";
+                    forgotErr.style.display = "block";
+                    resetSubmitBtn.disabled = false;
+                    return;
+                }
+
+                forgotOk.textContent = "Password updated! Redirecting to dashboard...";
+                forgotOk.style.display = "block";
+                window.location.href = "user-dashboard.php";
+            } catch (err) {
+                forgotErr.textContent = "Unable to connect to server.";
+                forgotErr.style.display = "block";
+                resetSubmitBtn.disabled = false;
+            }
         });
     </script>
 </body>
