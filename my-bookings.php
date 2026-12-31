@@ -8,7 +8,7 @@ $userId=(int)$_SESSION['user_id'];$stmt=$conn->prepare('SELECT counsellor_name,s
         <a href="mainpage.html">Home</a>
         <a href="self-care-guides.html">Self-Care Guides</a>
         <a href="journal_list.html">Daily Journal</a>
-        <a href="GoalTracker(azad).html">Goal Tracker</a>
+        <a href="mygoals.php">Goal Tracker</a>
     </nav>
     <div class="cc-header-actions">
         <a class="cc-profile-link" href="user-dashboard.php" aria-label="Open student dashboard" title="Student dashboard">
