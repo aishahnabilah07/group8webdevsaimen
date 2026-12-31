@@ -1,3 +1,4 @@
+
 :root {
     --soft-sage: #E0ECE6;
     --warm-ivory: #F7F6F2;
@@ -166,3 +167,305 @@ textarea { min-height: 140px; resize: vertical; }
     background-color: var(--pure-white); border-radius: 16px; padding: 24px;
     max-width: 440px; width: 100%; border-top: 6px solid var(--peach);
 }
+
+/* Top Header Bar */
+.cc-header {
+    background-color: #f7f6f2;
+    border-bottom: 2px solid #cee2d7;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cc-brand {
+    text-decoration: none;
+    color: #1d3c30;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cc-mark {
+    background-color: #214439;
+    color: white;
+    padding: 4px 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.cc-nav a {
+    text-decoration: none;
+    color: #1d3c30;
+    margin: 0 10px;
+    border-radius: 8px;
+    padding: 5px 5px;
+    font-size: 14px;
+}
+
+.cc-nav a:hover {
+    text-decoration: underline;
+}
+
+.cc-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cc-profile-link svg {
+    width: 22px;
+    height: 22px;
+    stroke: #1d3c30;
+    fill: none;
+    stroke-width: 2;
+}
+
+/* Buttons */
+.cc-btn {
+    background-color: #214439;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cc-btn.light {
+    background-color: #cee2d7;
+    color: #1d3c30;
+}
+
+/* Main White Card */
+.cc-auth-page {
+    padding: 40px 20px;
+}
+
+.cc-auth-card {
+    background-color: #f7f6f2;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 30px 35px;
+    border-radius: 15px;
+    border-left: 8px solid #eec9b6;
+}
+
+.cc-eyebrow {
+    color: #b9755f;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.cc-auth-card h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-top: 5px;
+    margin-bottom: 8px;
+}
+
+.cc-muted {
+    color: #4a635b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Error Message Box */
+.cc-auth-message {
+    background-color: #fdecea;
+    color: #b84a39;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Form Labels and Inputs */
+.cc-auth-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cc-auth-card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #8a9690;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+form .cc-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.cc-auth-foot {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.cc-auth-foot a {
+    color: #214439;
+    font-weight: bold;
+}
+
+.cc-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #4a635b;
+}
+
+.reddit-layout {
+    max-width: 1250px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.reddit-left {
+    width: 220px;
+}
+
+.reddit-center {
+    flex: 1;
+}
+
+.reddit-right {
+    width: 270px;
+}
+
+/* Left Sidebar Menu */
+.sidebar-card {
+    background-color: #F7F6F2;
+    border: 1px solid #CEE2D7;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.sidebar-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #B9755F;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    padding-left: 10px;
+}
+
+.side-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1B362E;
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+
+.side-link:hover {
+    background-color: #CEE2D7;
+}
+
+.side-link.active {
+    background-color: #214439;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.side-divider {
+    border: none;
+    border-top: 1px solid #CEE2D7;
+    margin: 12px 0;
+}
+
+.search-box {
+    margin-bottom: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #C5D8CE;
+    background-color: #F7F6F2;
+    font-size: 14px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px solid #E0ECE6;
+}
+
+.reply-section {
+    background-color: #F7F6F2;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.reply-item {
+    font-size: 13px;
+    padding: 6px 0;
+    border-bottom: 1px solid #E0ECE6;
+}
+
+.reply-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.reply-form input[type="text"] {
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.reddit-comment {
+    border-left: 2px solid #CEE2D7;
+    padding-left: 14px;
+    margin-bottom: 16px;
+}
+
+.cc-nav a.active {
+    background-color: #214439;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+#postContent, .journal-card p, .reddit-comment p {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.journal-card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+

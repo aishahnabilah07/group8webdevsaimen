@@ -1,4 +1,3 @@
-//Adriana
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -63,3 +62,4 @@ $insert->close();
 header('Location: register.html?error=failed');
 exit;
 ?>
+
