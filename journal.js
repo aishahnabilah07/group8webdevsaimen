@@ -5,7 +5,10 @@ async function apiRequest(url, options = {}) {
         credentials: "same-origin",
         ...options
     });
-    const data = await res.json().catch(() => ({ ok: false, error: "Invalid JSON response from server." }));
+    const data = await res.json().catch(() => ({
+        ok: false,
+        error: "Invalid JSON response from server."
+    }));
     if (!res.ok && data.ok === undefined) {
         return { ok: false, error: `HTTP ${res.status}` };
     }

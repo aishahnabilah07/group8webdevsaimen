@@ -1,20 +1,13 @@
+
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+ini_set("display_errors", "0");
 header("Content-Type: application/json; charset=utf-8");
 
-// Prioritaskan database.php tim jika ada, lalu fallback ke db.php
-if (file_exists(__DIR__ . "/database.php")) {
-    require_once __DIR__ . "/database.php";
-} elseif (file_exists(__DIR__ . "/db.php")) {
-    require_once __DIR__ . "/db.php";
-} else {
-    http_response_code(500);
-    echo json_encode(["ok" => false, "error" => "Database config file not found."]);
-    exit;
-}
+require_once __DIR__ . "/db.php";
 
 if (!isset($conn) || !($conn instanceof mysqli)) {
     http_response_code(500);
@@ -108,6 +101,11 @@ if ($action === 'list') {
 
 if ($action === 'get') {
     $id = (int) ($_GET['id'] ?? 0);
+    if ($id <= 0) {
+        http_response_code(400);
+        echo json_encode(["ok" => false, "error" => "Invalid journal id."]);
+        exit;
+    }
     $stmt = $conn->prepare("SELECT journal_id, title, entry_date, mood, energy_level, content FROM daily_journals WHERE journal_id = ? AND user_id = ?");
     $stmt->bind_param("ii", $id, $user_id);
     $stmt->execute();
@@ -171,25 +169,37 @@ if ($action === 'update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->close();
 
     echo json_encode([
-        "ok" => $ok,
+        "ok" => $ok && $affected > 0,
         "affected_rows" => $affected,
-        "error" => $ok ? ($affected === 0 ? "No matching row updated for this user." : null) : $error
+        "error" => !$ok ? $error : ($affected === 0 ? "No matching row updated for this user." : null)
     ]);
     exit;
 }
 
 if ($action === 'delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($input['journal_id'] ?? 0);
+    if ($id <= 0) {
+        http_response_code(400);
+        echo json_encode(["ok" => false, "error" => "Invalid journal_id."]);
+        exit;
+    }
+
     $stmt = $conn->prepare("DELETE FROM daily_journals WHERE journal_id = ? AND user_id = ?");
     $stmt->bind_param("ii", $id, $user_id);
     $ok = $stmt->execute();
     $affected = $stmt->affected_rows;
+    $error = $stmt->error;
     $stmt->close();
 
-    echo json_encode(["ok" => $ok, "affected_rows" => $affected]);
+    echo json_encode([
+        "ok" => $ok && $affected > 0,
+        "affected_rows" => $affected,
+        "error" => !$ok ? $error : ($affected === 0 ? "No matching row deleted for this user." : null)
+    ]);
     exit;
 }
 
 http_response_code(400);
 echo json_encode(["ok" => false, "error" => "Unknown action"]);
-?>
+
+
