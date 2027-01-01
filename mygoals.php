@@ -1,8 +1,5 @@
 <?php
-require_once __DIR__ . '/dbconnection.php';
-if (!$conn || $database_error !== null) {
-    die('Unable to load goal data: ' . htmlspecialchars($database_error ?? 'Database connection failed.', ENT_QUOTES, 'UTF-8'));
-}
+require_once __DIR__ . '/database.php';
 
 $search = trim($_GET['search'] ?? '');
 $categoryFilter = trim($_GET['category'] ?? '');
@@ -368,7 +365,6 @@ function getWeeklyTarget($frequency)
 
         <aside class="goals-quote-banner" aria-label="Motivational quote">
             <span id="goalQuoteText">Loading motivational quote...</span>
-            <span class="goals-quote-credit">Quote provided by ZenQuotes</span>
         </aside>
 
         <form class="goals-filter-bar" id="goalFilterForm" method="GET" action="mygoals.php">
@@ -455,19 +451,19 @@ function getWeeklyTarget($frequency)
             const quoteElement = document.getElementById("goalQuoteText");
 
             try {
-                const response = await fetch("https://zenquotes.io/api/today", { cache: "no-store" });
+                const response = await fetch("https://dummyjson.com/quotes/random", { cache: "no-store" });
                 if (!response.ok) {
                     throw new Error("Quote API request failed");
                 }
 
-                const quotes = await response.json();
-                if (!Array.isArray(quotes) || !quotes[0]?.q) {
+                const quote = await response.json();
+                if (!quote || typeof quote.quote !== "string" || quote.quote.trim() === "") {
                     throw new Error("Invalid quote response");
                 }
 
-                quoteElement.textContent = `"${quotes[0].q}"`;
-                if (quotes[0].a) {
-                    quoteElement.textContent += ` - ${quotes[0].a}`;
+                quoteElement.textContent = `"${quote.quote}"`;
+                if (typeof quote.author === "string" && quote.author.trim() !== "") {
+                    quoteElement.textContent += ` - ${quote.author}`;
                 }
             } catch (error) {
                 quoteElement.textContent = "Small steps, every day, add up.";

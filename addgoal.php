@@ -43,30 +43,26 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     }
 
     if (!$errors) {
-        require_once __DIR__ . '/dbconnection.php';
-        if (!$conn || $database_error !== null) {
-            $errors[] = 'Unable to connect to the goal database: ' . ($database_error ?? 'Database connection failed.');
-        } else {
-            $statement = mysqli_prepare(
-                $conn,
-                'INSERT INTO goals (goal_title, category, target, frequency, start_date, target_date, why_matters)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)'
-            );
+        require_once __DIR__ . '/database.php';
+        $statement = mysqli_prepare(
+            $conn,
+            'INSERT INTO goals (goal_title, category, target, frequency, start_date, target_date, why_matters)
+             VALUES (?, ?, ?, ?, ?, ?, ?)'
+        );
 
-            if (!$statement) {
-                $errors[] = 'Unable to prepare the goal for saving: ' . mysqli_error($conn);
+        if (!$statement) {
+            $errors[] = 'Unable to prepare the goal for saving: ' . mysqli_error($conn);
+        } else {
+            mysqli_stmt_bind_param($statement, 'sssssss', $goalTitle, $category, $target, $frequency, $startDate, $targetDate, $whyMatters);
+            if (!mysqli_stmt_execute($statement)) {
+                $errors[] = 'Unable to save the goal: ' . mysqli_stmt_error($statement);
             } else {
-                mysqli_stmt_bind_param($statement, 'sssssss', $goalTitle, $category, $target, $frequency, $startDate, $targetDate, $whyMatters);
-                if (!mysqli_stmt_execute($statement)) {
-                    $errors[] = 'Unable to save the goal: ' . mysqli_stmt_error($statement);
-                } else {
-                    $saved = true;
-                }
-                mysqli_stmt_close($statement);
+                $saved = true;
             }
-            mysqli_close($conn);
-            $conn = null;
+            mysqli_stmt_close($statement);
         }
+        mysqli_close($conn);
+        $conn = null;
     }
 }
 ?>

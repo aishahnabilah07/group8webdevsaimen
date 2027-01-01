@@ -11,10 +11,7 @@ if (!$goalId || $goalId < 1) {
     die('A valid goal ID is required.');
 }
 
-require_once __DIR__ . '/dbconnection.php';
-if (!$conn || $database_error !== null) {
-    die('Unable to load goal data: ' . h($database_error ?? 'Database connection failed.'));
-}
+require_once __DIR__ . '/database.php';
 
 $errors = [];
 $readPostText = function ($key) {
