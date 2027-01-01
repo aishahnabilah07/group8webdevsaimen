@@ -40,7 +40,11 @@ if ($account && password_verify($password, $account['password_hash'])) {
     $_SESSION['matric_no'] = $account['matric_no'];
     $_SESSION['role'] = $account['role'];
 
-    header("Location: journal_list.html");
+    if ($account['role'] === 'admin') {
+        header("Location: adminhomepage.php");
+    } else {
+        header("Location: journal_list.html");
+    }
     exit;
 }
 
