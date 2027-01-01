@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <li><a href="../mainpage.html">Home</a></li>
                 <li><a href="../book/book.html">Self-Care Guides</a></li>
                 <li><a href="../journal/journal_list.html">Daily Journal</a></li>
-                <li><a href="../goals/goals.php">Goal Tracker</a></li>
+                <li><a href="../goals/goal_view.html">Goal Tracker</a></li>
                 <li><a href="../forum/forum.html">Forum</a></li>
             </ul>
             <div id="headerActions" style="display: flex; align-items: center; gap: 10px;">
