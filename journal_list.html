@@ -12,6 +12,12 @@
 
 
     <main class="container">
+        <div style="margin-bottom:14px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="backBtn" aria-label="Go back to previous page">
+                &larr; Back
+            </button>
+        </div>
+
         <section class="section-box accent-border">
             <span class="accent-tag">SDG 3 • Student Mental Wellness</span>
             <h1 class="hero-heading">My Daily Reflection Journal</h1>
@@ -84,6 +90,14 @@
 
     <script src="journal.js"></script>
     <script>
+        document.getElementById("backBtn").addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "user-dashboard.php";
+            }
+        });
+
         let pendingDeleteId = null;
         const msg = new URLSearchParams(window.location.search).get("msg");
         if (msg === "added") showStatus("New journal entry saved to database!");
@@ -206,4 +220,3 @@
      <script src="layout.js"></script>
 </body>
 </html>
-
