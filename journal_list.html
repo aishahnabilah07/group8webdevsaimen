@@ -100,8 +100,8 @@
 
         let pendingDeleteId = null;
         const msg = new URLSearchParams(window.location.search).get("msg");
-        if (msg === "added") showStatus("New journal entry saved to database!");
-        if (msg === "updated") showStatus("Journal entry updated in database!");
+        if (msg === "added") showStatus("New journal entry saved! ");
+        if (msg === "updated") showStatus("Journal entry updated!");
 
         function showStatus(text) {
             const box = document.getElementById("statusAlert");
