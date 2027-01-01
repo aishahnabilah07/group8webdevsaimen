@@ -28,3 +28,28 @@ CREATE TABLE IF NOT EXISTS users (
   role ENUM('student','admin') NOT NULL DEFAULT 'student',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
+
+-- Goals and their check-ins used by addgoal.php, mygoals.php and goalcheckin.php.
+CREATE TABLE IF NOT EXISTS goals (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  goal_title VARCHAR(100) NOT NULL,
+  category VARCHAR(20) NOT NULL,
+  target VARCHAR(20) NOT NULL,
+  frequency VARCHAR(20) NOT NULL,
+  start_date DATE NOT NULL,
+  target_date DATE DEFAULT NULL,
+  why_matters VARCHAR(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS goal_checkins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  goal_id INT NOT NULL,
+  checkin_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  what_u_did ENUM('Done','Partly done','Skipped') NOT NULL,
+  minutes SMALLINT UNSIGNED NOT NULL,
+  mood TINYINT UNSIGNED DEFAULT NULL,
+  note VARCHAR(100) DEFAULT NULL,
+  INDEX goal_checkins_goal_date (goal_id, checkin_date),
+  CONSTRAINT goal_checkins_goal_fk FOREIGN KEY (goal_id)
+    REFERENCES goals (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
