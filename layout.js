@@ -9,16 +9,18 @@ document.addEventListener("DOMContentLoaded", function () {
         user: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
         logout: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>`
     };
+    const nestedPage = /\/(auth|book|dashboard|forum|goals|journal)\//i.test(window.location.pathname);
+    const homeHref = nestedPage ? "../index.html" : "index.html";
 
     // 1. Header HTML using .navbar classes
     const headerHTML = `
         <header class="navbar">
-            <a class="brand" href="../mainpage.html">
+            <a class="brand" href="${homeHref}">
                 <div class="brand-logo">C</div>
                 <span class="brand-name">Calm Campus</span>
             </a>
             <ul class="nav-links" aria-label="Main navigation">
-                <li><a href="../mainpage.html" title="Home">${icons.home}<span class="nav-text">Home</span></a></li>
+                <li><a href="${homeHref}" title="Home">${icons.home}<span class="nav-text">Home</span></a></li>
                 <li><a href="../book/book.html" title="Self-Care Guides">${icons.guides}<span class="nav-text">Self-Care Guides</span></a></li>
                 <li><a href="../journal/journal_list.html" title="Daily Journal">${icons.journal}<span class="nav-text">Daily Journal</span></a></li>
                 <li><a href="../goals/goal_view.html" title="Goal Tracker">${icons.goals}<span class="nav-text">Goal Tracker</span></a></li>
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.insertAdjacentHTML("beforeend", footerHTML);
 
     // 3. Highlight the active page in the navigation bar
-    const currentPage = (window.location.pathname.split("/").pop() || "mainpage.html").toLowerCase();
+    const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
     document.querySelectorAll(".nav-links a").forEach(function (link) {
         const linkPage = link.getAttribute("href").split("/").pop().split("?")[0].split("#")[0].toLowerCase();
         if (linkPage === currentPage || (currentPage.startsWith("forum") && linkPage === "forum.html")) {
